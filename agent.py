@@ -105,18 +105,44 @@ def do(task):
             print(f"▶ {s['tool']}: {s.get('arg','')}")
             print(TOOLS[s["tool"]](s.get("arg", "")))
         return
-    # Bina key ke basic samajh
-    low = task.lower()
-    if "screenshot" in low: print(screenshot())
-    elif any(w in low for w in ("info", "system", "ram", "disk")): print(sys_info())
-    elif low.startswith(("kholo ", "open ")): print(open_app(task.split(" ", 1)[1]))
-    else:
-        print("Samajh nahi aaya. Try karo: info | shell <command> | open <app> | "
-              "web <url> | screenshot | click <x> <y> | type <text> | ls <folder>")
-        print("Natural language ke liye AGENT_API_KEY environment variable set karo.")
+    # Apna trained brain (brain.py + brain.json) — bina API, bina internet
+    try:
+        from brain import Brain
+        brain = Brain(); intent = brain.predict(task); low = task.lower()
+        print(f"🧠 Brain samjha: {intent}")
+        if intent == "learn":
+            m = re.search(r"(?:yaad karo|remember)\s+(.+?)\s+(?:hai\s+|=)?(\S+)$", low)
+            print(brain.remember(m.group(1), m.group(2)) if m else
+                  "Aise bolo: yaad karo mera naam Harshdeep")
+        elif intent == "recall":
+            print(brain.recall())
+        elif intent == "open":
+            app = next((w for w in low.split() if w not in
+                        ("kholo","open","chalao","bhai","please","jaldi","karo")), "")
+            print(open_app(app))
+        elif intent == "web":
+            m = re.search(r"([a-z0-9.-]+\.[a-z]{2,})", low)
+            print(TOOLS["web"]("https://" + m.group(1)) if m else "Site ka naam bolo, jaise youtube.com")
+        elif intent == "ls":
+            folder = next((w for w in task.split() if w[0].isupper() or ":\\" in w), ".")
+            print(TOOLS["ls"](folder))
+        elif intent in ("click", "type", "shell"):
+            print({"click": "Kahan click karun? Bolo: click 500 300",
+                   "type": "Kya likhun? Bolo: type tumhara text",
+                   "shell": "Kaunsi command? Bolo: shell tumhari command"}[intent])
+        elif intent in TOOLS:
+            print(TOOLS[intent](""))
+        brain.note_result(intent, True)
+        return
+    except Exception as e:
+        print("Brain error:", e)
+    print("Samajh nahi aaya. Try karo: info | shell <command> | open <app> | web <url> | screenshot")
 
 if __name__ == "__main__":
     print("🤖 Yaar Computer Agent —", sys_info())
+    try:
+        from brain import Brain; print("🧠", Brain().report())
+    except Exception: pass
     print("Task likho, 'exit' se band karo.")
     if len(sys.argv) > 1:
         do(" ".join(sys.argv[1:])); sys.exit(0)
