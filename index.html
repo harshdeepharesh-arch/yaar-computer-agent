@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yaar Computer Agent — Harshdeep Singh</title>
+<style>body{font-family:system-ui;background:#0f1220;color:#eef;margin:0;padding:24px}
+.card{max-width:760px;margin:auto;background:#1a1f38;border-radius:16px;padding:28px}
+h1{margin:0 0 4px}.sub{color:#9aa3c7}code{background:#0f1220;padding:2px 8px;border-radius:6px}
+.lang{display:inline-block;background:#2b3464;border-radius:999px;padding:4px 12px;margin:3px}
+button{background:#4f6bff;color:#fff;border:0;border-radius:10px;padding:10px 18px;cursor:pointer}
+#out{background:#0f1220;border-radius:10px;padding:14px;white-space:pre-wrap;min-height:60px}</style></head>
+<body><div class="card">
+<h1>🤖 Yaar Computer Agent</h1><p class="sub">Computer control agent — by Harshdeep Singh</p>
+<p><span class="lang">Python</span><span class="lang">JavaScript</span><span class="lang">PowerShell</span>
+<span class="lang">Bash</span><span class="lang">HTML/CSS/JS</span></p>
+<p>Har language me wahi agent: <code>agent.py</code> · <code>agent.js</code> · <code>agent.ps1</code> · <code>agent.sh</code></p>
+<p>Commands: <code>info</code> <code>shell</code> <code>open</code> <code>web</code> <code>ls</code> <code>screenshot</code> <code>click</code> <code>type</code></p>
+<button onclick="demo()">Browser demo chalao</button>
+<p id="out">Button dabao — ye page tumhare browser ki info dikhayega. Asli computer control ke liye agent.py / agent.js chalao.</p>
+</div><script>
+function demo(){document.getElementById('out').textContent =
+ 'Browser: '+navigator.userAgent+'\nScreen: '+screen.width+'x'+screen.height+
+ '\nLanguage: '+navigator.language+'\nTime: '+new Date().toLocaleString('en-IN');}
+</script></body></html>
